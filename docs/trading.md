@@ -4,7 +4,7 @@
 
 ## Connect a wallet
 
-Open [Neon](https://neon.alx21.chatgpt.site) in a browser with an Ethereum wallet extension or an injected wallet browser. Select **Ethereum Mainnet** in the wallet, choose the wallet in Neon, and click **Connect wallet**. This release uses injected wallet providers; it does not include a WalletConnect QR connection.
+Open [Neon](https://neon.alx21.chatgpt.site) in a browser with an Ethereum wallet extension or an injected wallet browser. Switch from **Bob + Alice demo** to **Wallet trading**. Select **Ethereum Mainnet** in the wallet, choose the wallet in Neon, and click **Connect wallet**. This release uses injected wallet providers; it does not include a WalletConnect QR connection.
 
 Check the displayed account and balances. ETH pays gas, including when the trade input is USDT or WETH. Neon never asks for a private key or seed phrase. Changing the wallet account or network disconnects the page and requires reconnecting.
 

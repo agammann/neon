@@ -1,8 +1,10 @@
 # Neon
 
-> **Native ETH market work in progress:** [Try the local Alice and Bob lab](native-market/README.md). This separate experimental lab uses only native test ETH for margin and payouts. It is not deployed or ready for real funds. The published site described below is the ETH/USDT spot application.
+**Try fictional ETH / USDT trading with Bob and Alice. No wallet or funds required.**
 
-**A wallet trading app with a disposable Alice and Bob testnet you can run yourself.**
+From this checkout, run `python3 -m http.server 4318 --bind 127.0.0.1 --directory dist` with Python 3. Open `http://127.0.0.1:4318/` and check for **Bob + Alice demo** and **SIMULATED MARKET**. Inspect the two participant balances and order book. **Run Bob + Alice demo** starts a fresh simulation where Bob buys 0.050 ETH for 162.50 USDT. Reload to start over. Stop the server with Ctrl+C.
+
+Stay in the demo for fictional balances. **Wallet trading** loads a separate interface for real funds on the published app. The static server above supports the simulator only.
 
 [Open Neon](https://neon.alx21.chatgpt.site) · [Trading guide](docs/trading.md) · [Testnet walkthrough](docs/testnet.md) · [Validation](VALIDATION.md) · [Build status](https://github.com/agammann/neon/actions/workflows/verify.yml)
 
@@ -12,9 +14,9 @@ Neon provides native ETH / USDT instant swaps through Uniswap v3 and a shared WE
 
 | Goal | Start here | Funds and network |
 | --- | --- | --- |
-| Use the published app | [Open Neon](https://neon.alx21.chatgpt.site) in a wallet enabled browser | Real funds on Ethereum Mainnet, chain 1 |
-| Try the Alice and Bob workflow | Run the local testnet below | Disposable funds on a local Ethereum fork, chain 31337 |
 | Explore matching concepts | Select **Bob + Alice demo** in the app | Synthetic balances in the current browser tab |
+| Use the published app | [Open Neon](https://neon.alx21.chatgpt.site) and select **Wallet trading** in a wallet enabled browser | Real funds on Ethereum Mainnet, chain 1 |
+| Try the Alice and Bob workflow | Run the local testnet below | Disposable funds on a local Ethereum fork, chain 31337 |
 | Develop or operate Neon | [Development guide](docs/development.md) | Separate mainnet and test profiles |
 
 The mainnet limit order book needs users to publish orders and other users to fill them. Posting a crossing order does not automatically match it. Instant swaps use existing Uniswap liquidity. WETH is the wrapped form of ETH used by limit orders; the app includes wrap and unwrap controls.
@@ -39,6 +41,8 @@ Follow the [Alice and Bob walkthrough](docs/testnet.md) for exact steps and expe
 
 You can also download `neon_1.0.3_source.zip` and `SHA256SUMS` from the [v1.0.3 release](https://github.com/agammann/neon/releases/tag/v1.0.3), verify the ZIP with `Get-FileHash` in PowerShell or `sha256sum` in a POSIX shell, extract it, and run the same install and testnet commands inside `neon-1.0.3`. No wallet extension or private key is needed for this lab.
 
+> **Native ETH market work in progress:** [Try the local Alice and Bob lab](native-market/README.md). This separate experimental lab uses only native test ETH for margin and payouts. It is not deployed or ready for real funds. The published site described below is the ETH/USDT spot application.
+
 ## Release status
 
 The application is publicly deployed with mainnet trading enabled. The source release workflow runs offline and release-consumer checks on Windows and Linux. Contract-fork and read-only mainnet checks require explicit manual CI opt-in because they use a live Ethereum RPC. Earlier browser transactions used disposable wallets; mainnet contract identity, signing domain, and quote checks passed. **A real money mainnet transaction test was intentionally skipped by the project owner.** No independent security audit is claimed.
@@ -47,7 +51,7 @@ The local testnet copies actual Ethereum contract code and state. It is not Sepo
 
 [V1 verification](docs/verification-v1.md) records the current local consumer scope; the source release includes setup, upgrade and recovery instructions.
 
-When native WebMCP is enabled in the tested Chrome build, the page exposes `read_exchange`, `place_simulated_order` and `read_live_order_book`. The first two operate only on the Bob + Alice simulation. Reading the live book increments server rate-limit counts and may reconcile cached order statuses and receipt block numbers from Ethereum. Its annotations disclose these maintenance writes and untrusted external output. These tools grant no wallet signing or transaction authority. Ordinary page controls also work without WebMCP.
+When native WebMCP is enabled in the tested Chrome build, the page exposes `read_exchange`, `place_simulated_order` and, after selecting **Wallet trading**, `read_live_order_book`. The first two operate only on the Bob + Alice simulation. Reading the live book increments server rate-limit counts and may reconcile cached order statuses and receipt block numbers from Ethereum. Its annotations disclose these maintenance writes and untrusted external output. These tools grant no wallet signing or transaction authority. Ordinary page controls also work without WebMCP.
 
 ## Documentation
 

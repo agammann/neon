@@ -51,4 +51,12 @@ register({name:'place_simulated_order',description:'Place a simulated ETH limit 
 // Cached pages keep their registrations and exchange state when restored.
 window.addEventListener('pagehide',event=>{if(!event.persisted)life.abort();});}
 
-$('mode-wallet').click();
+// Keep provider discovery and live book requests out of the simulator.
+$('mode-wallet').addEventListener('click', async () => {
+  try {
+    await import('./wallet.bundle.js');
+  } catch {
+    $('wallet-status').textContent = 'Wallet trading could not load. Reload to try again.';
+  }
+}, {once:true});
+if (document.body.hasAttribute('data-lab')) $('mode-wallet').click();
