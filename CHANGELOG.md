@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Start in the simulator and explain the bid–ask spread before users switch to wallet trading.
+- Update the ws dependency to 8.23.0.
+
 ## 1.0.3
 
 - Correct the live-book WebMCP annotation to disclose rate-limit and cache maintenance writes, and mark externally sourced output as untrusted. Preserve the tool schema, route and wallet authority.

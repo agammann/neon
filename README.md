@@ -27,7 +27,7 @@ Install [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org/en/do
 
 ```sh
 npm install --global pnpm@11.19.0
-git clone --branch v1.0.3 --depth 1 https://github.com/agammann/neon.git
+git clone --branch v1.0.4 --depth 1 https://github.com/agammann/neon.git
 cd neon
 pnpm install --frozen-lockfile
 pnpm testnet
@@ -39,7 +39,7 @@ Wait for **Test lab ready**, then open `http://127.0.0.1:4319/` on the same comp
 
 Follow the [Alice and Bob walkthrough](docs/testnet.md) for exact steps and expected balances. Internet access is needed to read Ethereum state. Keep the terminal running; **Ctrl+C** stops the lab. Restarting creates fresh wallets and clears the lab book.
 
-You can also download `neon_1.0.3_source.zip` and `SHA256SUMS` from the [v1.0.3 release](https://github.com/agammann/neon/releases/tag/v1.0.3), verify the ZIP with `Get-FileHash` in PowerShell or `sha256sum` in a POSIX shell, extract it, and run the same install and testnet commands inside `neon-1.0.3`. No wallet extension or private key is needed for this lab.
+You can also download `neon_1.0.4_source.zip` and `SHA256SUMS` from the [v1.0.4 release](https://github.com/agammann/neon/releases/tag/v1.0.4), verify the ZIP with `Get-FileHash` in PowerShell or `sha256sum` in a POSIX shell, extract it, and run the same install and testnet commands inside `neon-1.0.4`. No wallet extension or private key is needed for this lab.
 
 > **Native ETH market work in progress:** [Try the local Alice and Bob lab](native-market/README.md). This separate experimental lab uses only native test ETH for margin and payouts. It is not deployed or ready for real funds. The published site described below is the ETH/USDT spot application.
 
