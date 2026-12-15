@@ -10,7 +10,15 @@
 .live-columns>div{min-width:0}.book-scroll{max-width:100%}.live-orders .wallet-connect-row{flex-wrap:wrap}.live-orders #book-page{flex:1;min-width:160px}
 
 #demo-preview { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-#demo-preview strong { color: var(--text); font-family: var(--mono); white-space: nowrap; }
+#demo-preview mark {
+  color: var(--cyan);
+  background: #112923;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+  font: bold 1em var(--mono);
+  white-space: nowrap;
+}
 .demo-controls .intro-actions { margin-top: 0; }
 @media (max-width: 640px) {
   .demo-controls { margin-top: 20px; }
