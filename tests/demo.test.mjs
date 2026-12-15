@@ -19,6 +19,8 @@ test('the preview leaves the opening book untouched and matches the demo fill', 
     const remaining = field('demo-remaining').textContent;
     assert.equal(fill, '0.050 ETH');
     assert.equal(remaining, '0.070 ETH');
+    assert.ok(html.includes(`<strong id="demo-fill">${fill}</strong>`));
+    assert.ok(html.includes(`<strong id="demo-remaining">${remaining}</strong>`));
     field('demo').onclick();
     assert.equal(field('volume').textContent, fill);
     assert.ok(field('asks').innerHTML.includes('<span>'+remaining.split(' ')[0]+'</span><span>Alice</span>'));
