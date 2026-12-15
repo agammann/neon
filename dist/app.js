@@ -42,7 +42,30 @@ $('order-form').addEventListener('submit',e=>{e.preventDefault();try{const p=$('
 for(const s of ['buy','sell'])$(s).onclick=()=>{side=s;form();};$('owner').onchange=render;for(const id of ['price','quantity'])$(id).oninput=form;
 $('orders').onclick=e=>{const b=e.target.closest('[data-cancel]');if(b){try{exchange.cancel(owner(),Number(b.dataset.cancel));render();feedback('Order cancelled. Reserved balance is available again.');}catch(e){feedback(e.message,true);}}};
 $('reset').onclick=()=>$('reset-dialog').showModal();$('keep').onclick=()=>$('reset-dialog').close();$('confirm-reset').onclick=()=>{exchange=seeded();render();feedback('Session reset. Bob and Alice each start with 10,000 USDT and 2 ETH.');$('reset-dialog').close();};
-$('demo').onclick=()=>{exchange=seeded();$('owner').value='Bob';side='buy';$('price').value='3250.00';$('quantity').value='0.05';place({owner:'Bob',side:'buy',price:325000,quantity:50});feedback('Demo complete: Bob bought 0.050 ETH from Alice for 162.50 USDT. Alice’s remaining ask is 0.070 ETH. This button starts a fresh demo session.');};
+const demoOrder={owner:'Bob',side:'buy',price:325000,quantity:50};
+function demoResult(market){
+ const filled=market.trades.reduce((sum,trade)=>sum+trade.quantity,0);
+ const cost=market.trades.reduce((sum,trade)=>sum+trade.value,0);
+ const ask=market.orders.find(order=>order.id===market.trades[0]?.maker);
+ return {fill:eth(filled)+' ETH',cost:money(cost),remaining:eth(ask?.remaining??0)+' ETH'};
+}
+function previewDemo(){
+ // Match on a separate book so the visible session still starts with zero fills.
+ const preview=seeded();
+ preview.place(demoOrder);
+ const result=demoResult(preview);
+ $('demo-fill').textContent=result.fill;
+ $('demo-remaining').textContent=result.remaining;
+}
+previewDemo();
+$('demo').onclick=()=>{
+ exchange=seeded();
+ $('owner').value=demoOrder.owner;side=demoOrder.side;
+ $('price').value=(demoOrder.price/100).toFixed(2);$('quantity').value=String(demoOrder.quantity/1000);
+ place(demoOrder);
+ const result=demoResult(exchange);
+ feedback(`Demo complete: Bob bought ${result.fill} from Alice for ${result.cost}. Alice’s remaining ask is ${result.remaining}. This button starts a fresh demo session.`);
+};
 for(const mode of ['demo','wallet'])$('mode-'+mode).onclick=()=>{for(const m of ['demo','wallet']){$(m+'-surface').hidden=m!==mode;$('mode-'+m).setAttribute('aria-pressed',String(m===mode));}document.querySelector('.badge').textContent=mode==='demo'?'SIMULATED MARKET':(document.body.dataset.networkName||'ETHEREUM MAINNET');};
 render();
 if(document.modelContext?.registerTool){const life=new AbortController();const register=tool=>{try{Promise.resolve(document.modelContext.registerTool(tool,{signal:life.signal})).catch(()=>{});}catch{}};
