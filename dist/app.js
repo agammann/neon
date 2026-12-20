@@ -41,7 +41,16 @@ function place(input){const order=exchange.place(input);render();const filled=or
 $('order-form').addEventListener('submit',e=>{e.preventDefault();try{const p=$('price').value,q=$('quantity').value;if(!/^\d+(\.\d{1,2})?$/.test(p))throw Error('Use a price with at most two decimal places.');if(!/^\d+(\.\d{1,3})?$/.test(q))throw Error('Use an ETH quantity with at most three decimal places.');place({owner:owner(),side,price:Math.round(Number(p)*100),quantity:Math.round(Number(q)*1000)});}catch(e){feedback(e.message,true);}});
 for(const s of ['buy','sell'])$(s).onclick=()=>{side=s;form();};$('owner').onchange=render;for(const id of ['price','quantity'])$(id).oninput=form;
 $('orders').onclick=e=>{const b=e.target.closest('[data-cancel]');if(b){try{exchange.cancel(owner(),Number(b.dataset.cancel));render();feedback('Order cancelled. Reserved balance is available again.');}catch(e){feedback(e.message,true);}}};
-$('reset').onclick=()=>$('reset-dialog').showModal();$('keep').onclick=()=>$('reset-dialog').close();$('confirm-reset').onclick=()=>{exchange=seeded();render();feedback('Session reset. Bob and Alice each start with 10,000 USDT and 2 ETH.');$('reset-dialog').close();};
+const openingSequence=exchange.sequence;
+function confirmRestart(label,restart){
+ $('confirm-reset').textContent=label;
+ $('confirm-reset').onclick=()=>{$('reset-dialog').close();restart();};
+ $('reset-dialog').showModal();
+}
+$('keep').onclick=()=>$('reset-dialog').close();
+$('reset').onclick=()=>confirmRestart('Reset session',()=>{
+ exchange=seeded();render();feedback('Session reset. Bob and Alice each start with 10,000 USDT and 2 ETH.');
+});
 const demoOrder={owner:'Bob',side:'buy',price:325000,quantity:50};
 function demoResult(market){
  const filled=market.trades.reduce((sum,trade)=>sum+trade.quantity,0);
@@ -58,13 +67,17 @@ function previewDemo(){
  $('demo-remaining').textContent=result.remaining;
 }
 previewDemo();
-$('demo').onclick=()=>{
+function runDemo(){
  exchange=seeded();
  $('owner').value=demoOrder.owner;side=demoOrder.side;
  $('price').value=(demoOrder.price/100).toFixed(2);$('quantity').value=String(demoOrder.quantity/1000);
  place(demoOrder);
  const result=demoResult(exchange);
  feedback(`Demo complete: Bob bought ${result.fill} from Alice for ${result.cost}. Alice’s remaining ask is ${result.remaining}. This button starts a fresh demo session.`);
+}
+$('demo').onclick=()=>{
+ if(exchange.sequence===openingSequence)runDemo();
+ else confirmRestart('Reset and run demo',runDemo);
 };
 for(const mode of ['demo','wallet'])$('mode-'+mode).onclick=()=>{for(const m of ['demo','wallet']){$(m+'-surface').hidden=m!==mode;$('mode-'+m).setAttribute('aria-pressed',String(m===mode));}document.querySelector('.badge').textContent=mode==='demo'?'SIMULATED MARKET':(document.body.dataset.networkName||'ETHEREUM MAINNET');};
 render();
