@@ -29,7 +29,7 @@ export function priceImpactBps({direction,amountIn,amountOut,sqrtPrice,fee}){con
 export async function quoteSwap(provider,{direction,amountIn}){
  await assertNetwork(provider);if(!['buy','sell'].includes(direction)||typeof amountIn!=='bigint'||amountIn<=0n)throw Error('Invalid quote request.');
  const q=new Contract(ADDRESSES.QUOTER,QUOTER_ABI,provider),factory=new Contract(ADDRESSES.FACTORY,['function getPool(address,address,uint24) view returns(address)'],provider);
- const block=await provider.getBlock('latest');if(!block||Math.abs(Date.now()/1000-block.timestamp)>180)throw Error('Ethereum data is stale. Try another wallet RPC.');
+ const block=await provider.getBlock('latest');if(!Number.isSafeInteger(block?.timestamp)||Math.abs(Date.now()/1000-block.timestamp)>180)throw Error('Ethereum data is stale. Try another wallet RPC.');
  const results=await Promise.allSettled(FEES.map(async fee=>{
   const args={tokenIn:direction==='sell'?ADDRESSES.WETH:ADDRESSES.USDT,tokenOut:direction==='sell'?ADDRESSES.USDT:ADDRESSES.WETH,amountIn,fee,sqrtPriceLimitX96:0n};
   const [r,pool]=await Promise.all([q.quoteExactInputSingle.staticCall(args,{blockTag:block.number}),factory.getPool(ADDRESSES.WETH,ADDRESSES.USDT,fee,{blockTag:block.number})]);

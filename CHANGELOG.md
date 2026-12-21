@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- Reject missing or malformed block timestamps during readiness checks and before requesting swap quotes.
+- Preview the Bob + Alice demo and ask before replacing an active simulation.
+
 ## 1.0.4
 
 - Start in the simulator and explain the bid–ask spread before users switch to wallet trading.
