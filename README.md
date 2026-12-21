@@ -1,8 +1,8 @@
 # Neon
 
-**Try fictional ETH / USDT trading with Bob and Alice. No wallet or funds required.**
+In the [Bob + Alice demo](https://neon.alx21.chatgpt.site), Alice offers 0.120 ETH. Bob buys 0.050 ETH for **162.50 USDT**, [leaving 0.070 ETH on the order](tests/demo.test.mjs#L18-L32). **The demo is simulated and needs no wallet or funds.**
 
-From this checkout, run `python3 -m http.server 4318 --bind 127.0.0.1 --directory dist` with Python 3. Open `http://127.0.0.1:4318/` and check for **Bob + Alice demo** and **SIMULATED MARKET**. Inspect the two participant balances and order book. **Run Bob + Alice demo** starts a fresh simulation where Bob buys 0.050 ETH for 162.50 USDT. Reload to start over. Stop the server with Ctrl+C.
+From this checkout, run `python3 -m http.server 4318 --bind 127.0.0.1 --directory dist` with Python 3. Open `http://127.0.0.1:4318/` and check for **Bob + Alice demo** and **SIMULATED MARKET**. Inspect the two participant balances and order book. **Run Bob + Alice demo** starts a fresh simulation. Reload to start over. Stop the server with Ctrl+C.
 
 Stay in the demo for fictional balances. **Wallet trading** loads a separate interface for real funds on the published app. The static server above supports the simulator only.
 
