@@ -4,8 +4,8 @@ import {checkReadiness} from '../src/readiness.js';
 import {handleOrderApi} from '../src/order-api.js';
 import {localDB} from '../scripts/local-db.mjs';
 
-test('readiness fails closed on stale or missing Ethereum blocks',async()=>{
-  for(const block of [null,{timestamp:1}])await assert.rejects(checkReadiness({getBlock:async()=>block}),/stale/);
+test('readiness fails closed on missing blocks and stale or invalid timestamps',async()=>{
+  for(const block of [null,{timestamp:1},{},{timestamp:NaN}])await assert.rejects(checkReadiness({getBlock:async()=>block}),/stale/);
 });
 test('storage health remains distinct from unavailable settlement readiness',async()=>{
   const db=localDB(':memory:');
