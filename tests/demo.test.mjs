@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 test('the demo matches its preview and asks before replacing an active session', async () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   const elements = new Map([...html.matchAll(/ id="([^"]+)"/g)].map(([,id]) => [id, {
-    addEventListener() {}, setAttribute() {}, classList: {toggle() {}},
+    addEventListener(name,callback) {this['on'+name]=callback;}, setAttribute() {}, classList: {toggle() {}},
   }]));
   const field = id => elements.get(id);
   const dialog = field('reset-dialog');
@@ -16,6 +16,8 @@ test('the demo matches its preview and asks before replacing an active session',
   try {
     await import('../dist/app.js');
     assert.equal(field('last').textContent, 'No trades yet');
+    assert.equal(field('trade-count').textContent, '0 FILLS');
+    assert.match(field('chart').innerHTML, /aria-label="Simulated execution prices\. 0 trades\./);
     assert.equal(field('volume').textContent, '0.000 ETH');
     assert.match(field('asks').innerHTML, /0\.120<\/span><span>Alice/);
     const fill = field('demo-fill').textContent;
@@ -28,6 +30,8 @@ test('the demo matches its preview and asks before replacing an active session',
     assert.match(html, /<button id="demo"[^>]*aria-describedby="demo-preview"/);
     field('demo').onclick();
     assert.equal(field('volume').textContent, fill);
+    assert.equal(field('trade-count').textContent, '1 FILL');
+    assert.match(field('chart').innerHTML, /aria-label="Simulated execution prices\. 1 trade\./);
     assert.ok(field('asks').innerHTML.includes('<span>'+remaining.split(' ')[0]+'</span><span>Alice</span>'));
     assert.match(field('feedback').textContent, /162\.50 USDT/);
     const cancel = field('orders').innerHTML.match(/data-cancel="(\d+)"/)[1];
@@ -50,6 +54,10 @@ test('the demo matches its preview and asks before replacing an active session',
     assert.equal(field('volume').textContent, '0.000 ETH');
     field('demo').onclick();
     assert.equal(field('volume').textContent, fill);
+    field('quantity').value='0.010';
+    field('order-form').onsubmit({preventDefault() {}});
+    assert.equal(field('trade-count').textContent, '2 FILLS');
+    assert.match(field('chart').innerHTML, /aria-label="Simulated execution prices\. 2 trades\./);
     field('demo-quantity').value = '0.200';
     field('demo-quantity').oninput();
     assert.equal(field('demo-fill').textContent, '0.120 ETH');
