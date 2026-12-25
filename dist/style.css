@@ -25,3 +25,7 @@
   .demo-controls .intro-actions { flex-wrap: wrap; }
   .demo-controls button { flex-grow: 1; }
 }
+
+.demo-controls input { margin-bottom: 12px; }
+#demo-error { color:#ffb4cf; font-size:14px; }
+#demo-error:empty { display:none; }

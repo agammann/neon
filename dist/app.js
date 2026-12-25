@@ -51,33 +51,53 @@ $('keep').onclick=()=>$('reset-dialog').close();
 $('reset').onclick=()=>confirmRestart('Reset session',()=>{
  exchange=seeded();render();feedback('Session reset. Bob and Alice each start with 10,000 USDT and 2 ETH.');
 });
-const demoOrder={owner:'Bob',side:'buy',price:325000,quantity:50};
+function demoOrder(){
+ const p=$('demo-limit').value,q=$('demo-quantity').value;
+ if(!/^\d+(\.\d{1,2})?$/.test(p)||!/^\d+(\.\d{1,3})?$/.test(q))throw Error('Enter a valid limit and quantity.');
+ return {owner:'Bob',side:'buy',price:Math.round(Number(p)*100),quantity:Math.round(Number(q)*1000)};
+}
+
 function demoResult(market){
  const filled=market.trades.reduce((sum,trade)=>sum+trade.quantity,0);
  const cost=market.trades.reduce((sum,trade)=>sum+trade.value,0);
- const ask=market.orders.find(order=>order.id===market.trades[0]?.maker);
- return {fill:eth(filled)+' ETH',cost:money(cost),remaining:eth(ask?.remaining??0)+' ETH'};
+ const ask=market.orders.find(order=>order.owner==='Alice'&&order.side==='sell'&&order.price===325000);
+ const incoming=market.orders.at(-1);
+ return {fill:eth(filled)+' ETH',cost:money(cost),remaining:eth(ask?.remaining??0)+' ETH',unfilled:eth(incoming.remaining)+' ETH'};
 }
 function previewDemo(){
  // Match on a separate book so the visible session still starts with zero fills.
  const preview=seeded();
- preview.place(demoOrder);
- const result=demoResult(preview);
- $('demo-fill').textContent=result.fill;
- $('demo-remaining').textContent=result.remaining;
+ try{
+  preview.place(demoOrder());
+  const result=demoResult(preview);
+  $('demo-fill').textContent=result.fill;
+  $('demo-remaining').textContent=result.remaining;
+  $('demo-unfilled').textContent=result.unfilled;
+  $('demo-error').textContent='';$('demo').disabled=false;
+ }catch(e){
+  for(const id of ['demo-fill','demo-remaining','demo-unfilled'])$(id).textContent='—';
+  $('demo-error').textContent=e.message;$('demo').disabled=true;
+ }
 }
+$('demo-quantity').value ||= '0.050';$('demo-limit').value ||= '3250.00';
+for(const id of ['demo-quantity','demo-limit'])$(id).oninput=previewDemo;
 previewDemo();
-function runDemo(){
- exchange=seeded();
- $('owner').value=demoOrder.owner;side=demoOrder.side;
- $('price').value=(demoOrder.price/100).toFixed(2);$('quantity').value=String(demoOrder.quantity/1000);
- place(demoOrder);
+function runDemo(order){
+ // Validate on a fresh simulated book before discarding the current session.
+ const next=seeded();
+ try{next.place(order);}catch(e){feedback(e.message,true);return;}
+ exchange=next;
+ $('owner').value=order.owner;side=order.side;
+ $('price').value=(order.price/100).toFixed(2);$('quantity').value=String(order.quantity/1000);
+ render();
  const result=demoResult(exchange);
- feedback(`Demo complete: Bob bought ${result.fill} from Alice for ${result.cost}. Alice’s remaining ask is ${result.remaining}. This button starts a fresh demo session.`);
+ feedback(`Demo complete: Bob bought ${result.fill} from Alice for ${result.cost}. Alice’s remaining first ask is ${result.remaining}. Bob’s unfilled order is ${result.unfilled}. This button starts a fresh demo session.`);
 }
 $('demo').onclick=()=>{
- if(exchange.sequence===openingSequence)runDemo();
- else confirmRestart('Reset and run demo',runDemo);
+ if($('demo').disabled)return;
+ const order=demoOrder();
+ if(exchange.sequence===openingSequence)runDemo(order);
+ else confirmRestart('Reset and run demo',()=>runDemo(order));
 };
 for(const mode of ['demo','wallet'])$('mode-'+mode).onclick=()=>{for(const m of ['demo','wallet']){$(m+'-surface').hidden=m!==mode;$('mode-'+m).setAttribute('aria-pressed',String(m===mode));}document.querySelector('.badge').textContent=mode==='demo'?'SIMULATED MARKET':(document.body.dataset.networkName||'ETHEREUM MAINNET');};
 render();

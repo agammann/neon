@@ -22,7 +22,7 @@ test('the demo matches its preview and asks before replacing an active session',
     const remaining = field('demo-remaining').textContent;
     assert.equal(fill, '0.050 ETH');
     assert.equal(remaining, '0.070 ETH');
-    const preview = html.match(/<p id="demo-preview">(.*?)<\/p>/s)[1];
+    const preview = html.match(/<p id="demo-preview"[^>]*>(.*?)<\/p>/s)[1];
     assert.ok(preview.includes(`<mark id="demo-fill">${fill}</mark>`));
     assert.ok(preview.includes(`<mark id="demo-remaining">${remaining}</mark>`));
     assert.match(html, /<button id="demo"[^>]*aria-describedby="demo-preview"/);
@@ -50,6 +50,22 @@ test('the demo matches its preview and asks before replacing an active session',
     assert.equal(field('volume').textContent, '0.000 ETH');
     field('demo').onclick();
     assert.equal(field('volume').textContent, fill);
+    field('demo-quantity').value = '0.200';
+    field('demo-quantity').oninput();
+    assert.equal(field('demo-fill').textContent, '0.120 ETH');
+    assert.equal(field('demo-unfilled').textContent, '0.080 ETH');
+    field('demo').onclick();
+    field('confirm-reset').onclick();
+    assert.equal(field('volume').textContent, '0.120 ETH');
+    assert.match(field('orders').innerHTML, /0\.080 \/ 0\.200/);
+    field('demo-limit').value = '3249.00';
+    field('demo-limit').oninput();
+    assert.equal(field('demo-fill').textContent, '0.000 ETH');
+    assert.equal(field('demo-unfilled').textContent, '0.200 ETH');
+    field('demo-quantity').value = 'bad';
+    field('demo-quantity').oninput();
+    assert.equal(field('demo').disabled, true);
+    assert.match(field('demo-error').textContent, /valid/);
   } finally {
     delete globalThis.document;
   }
