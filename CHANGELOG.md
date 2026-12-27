@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+- Let visitors change the fictional order quantity and limit. Use singular wording for the first simulated fill.
+
 ## 1.0.5
 
 - Reject missing or malformed block timestamps during readiness checks and before requesting swap quotes.
