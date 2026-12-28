@@ -14,8 +14,8 @@ importers:
   .:
     dependencies:
       ethers:
-        specifier: 6.17.0
-        version: 6.17.0(bufferutil@4.0.7)(utf-8-validate@6.0.3)
+        specifier: 6.18.0
+        version: 6.18.0(bufferutil@4.0.7)(utf-8-validate@6.0.3)
     devDependencies:
       esbuild:
         specifier: 0.28.2
@@ -262,8 +262,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  ethers@6.17.0:
-    resolution: {integrity: sha512-BpyrpIPJ3ydEVow8zGaz1DuPS7YU8DcWxuBnY9a0UA/lvAPwrMr+EPXsfrul628SRaekPNeIM4UFh/91GWZang==}
+  ethers@6.18.0:
+    resolution: {integrity: sha512-8h6PNqxNls7A0cUxA3hjJrAYj01L/BKYueh4GHHS2nFB1NeNuMkf+9pBNoNsE84i/Tf5xqHy9SMn66A08zmlrQ==}
     engines: {node: '>=14.0.0'}
 
   follow-redirects@1.16.2:
@@ -558,7 +558,7 @@ snapshots:
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
 
-  ethers@6.17.0(bufferutil@4.0.7)(utf-8-validate@6.0.3):
+  ethers@6.18.0(bufferutil@4.0.7)(utf-8-validate@6.0.3):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.2.0
